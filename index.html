@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.20</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.24</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#111;font-family:Arial,"Noto Sans KR",sans-serif}.wrap{max-width:1200px;margin:auto;padding:0 24px}header{height:80px;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.nav{display:flex;gap:25px;font-size:11px;font-weight:700;letter-spacing:.12em}.hero{padding:75px 0;border-bottom:1px solid #111}.eyebrow,.tag{font-size:10px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(55px,9vw,105px);line-height:.87;letter-spacing:-.075em;margin:18px 0}.hero p{max-width:550px;color:#666;line-height:1.8}.section{padding:55px 0;border-bottom:1px solid #111}.head{display:flex;justify-content:space-between;margin-bottom:22px}.head h2{margin:0;font-size:28px;letter-spacing:-.05em}.head small{color:#777}.feature{display:grid;grid-template-columns:1.3fr .7fr;border:1px solid #111;background:#fff;min-height:410px}.feature-img{background:linear-gradient(135deg,#263b35,#d9c9a8);display:flex;align-items:end;padding:25px;color:#fff;font-size:10px;letter-spacing:.15em}.feature-copy{padding:35px;display:flex;flex-direction:column;justify-content:space-between}.feature h3{font-size:40px;line-height:1.05;letter-spacing:-.06em}.feature p,.card p{color:#666;line-height:1.7;font-size:13px}.meta{font-size:10px;color:#777;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid #111;padding:20px;min-height:330px}.visual{height:130px;margin:-20px -20px 20px;background:linear-gradient(135deg,#ddd,#888)}.v2{background:linear-gradient(135deg,#e4d6c8,#34383c)}.v3{background:linear-gradient(135deg,#203236,#a7b9a8)}.v4{background:linear-gradient(135deg,#d9c5b7,#eee)}.v5{background:linear-gradient(135deg,#b7c0c5,#444)}.v6{background:linear-gradient(135deg,#e8dcb6,#8b7660)}.card h3{font-size:23px;line-height:1.1;letter-spacing:-.05em}.reader{background:#111;color:#fff;padding:60px 0}.reader .head{border-bottom:1px solid #444;padding-bottom:20px}.reader small{color:#aaa}.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.story{border:1px solid #555;padding:28px;min-height:220px}.story h3{font-size:30px;line-height:1.05;letter-spacing:-.05em}.story p{color:#aaa;font-size:13px;line-height:1.7}footer{padding:30px 0;display:flex;justify-content:space-between;color:#777;font-size:10px}.admin{position:fixed;right:20px;bottom:20px;background:#111;color:#fff;border:0;padding:14px 18px;font-weight:800;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}.panel{background:#fff;width:min(680px,92vw);padding:28px}.panel input,.panel textarea,.panel select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #aaa}.panel button{padding:11px 16px;background:#111;color:#fff;border:0}.close{background:#fff!important;color:#111!important;border:1px solid #111!important;margin-left:7px}@media(max-width:750px){.feature,.grid,.rgrid{grid-template-columns:1fr}.nav{gap:10px}.hero{padding:55px 0}.feature-img{min-height:240px}}
 </style>
 <style id="v002-styles">
@@ -21,6 +21,11 @@
 </style>
 
 <style id="v004-card-viewer">
+/* ===== ver.0.0.24 : "원문에서 확인" 슬라이드를 마지막으로, 슬라이드 수 자동, REFRESH 결과 안내 ===== */
+.refresh-msg{font-size:13px;margin:10px 0 4px;min-height:20px;color:#333}
+.refresh-msg.err{color:#a00}
+.live-controls button:disabled{opacity:.5;cursor:wait}
+/* ===== ver.0.0.23 : 슬라이드 가독성 (제목 자동 크기, 본문 확대, 3번째~ 실제 문장 사용) ===== */
 .card{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
 .card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 #111}
 .feature{cursor:pointer}
@@ -37,14 +42,17 @@
 .viewer-card .vc-index{font-size:10px;font-weight:900;letter-spacing:.16em}
 .viewer-card .vc-type{font-size:11px;font-weight:900;letter-spacing:.16em;margin-top:8px}
 .viewer-card h2{font-size:clamp(34px,5vw,68px);line-height:.98;letter-spacing:-.065em;max-width:720px;margin:22px 0}
-.viewer-card p{font-size:15px;line-height:1.9;max-width:650px;color:#555}
+.viewer-card h2.m{font-size:clamp(30px,4.2vw,52px);line-height:1.1;letter-spacing:-.05em}
+.viewer-card h2.l{font-size:clamp(22px,2.9vw,34px);line-height:1.3;letter-spacing:-.035em}
+.viewer-card p{font-size:18px;line-height:1.7;max-width:650px;color:#222;border-left:4px solid #111;padding-left:16px}
+.viewer-card p:empty{display:none}
 .viewer-source{font-size:10px;color:#777;margin-top:25px;word-break:break-all}
 .viewer-nav{height:78px;border-top:1px solid #444;display:flex;align-items:center;justify-content:center;gap:10px}
 .viewer-nav button{background:#111;color:#fff;border:1px solid #777;padding:12px 18px;cursor:pointer;font-size:10px;font-weight:900;letter-spacing:.1em}
 .viewer-nav button:disabled{opacity:.35;cursor:default}
 @media(max-width:600px){
  .viewer-top{padding:0 16px}.viewer-main{padding:16px}.viewer-card{min-height:68vh;padding:26px}
- .viewer-card h2{font-size:38px}.viewer-card p{font-size:13px}.viewer-nav{height:70px}
+ .viewer-card h2{font-size:38px}.viewer-card h2.m{font-size:28px}.viewer-card h2.l{font-size:21px}.viewer-card p{font-size:15px}.viewer-nav{height:70px}
 }
 </style>
 <style id="v005-supabase">
@@ -100,16 +108,28 @@ main:focus{outline:none}
 .card:focus-visible{outline:3px solid #111;outline-offset:3px}
 button:focus-visible,a:focus-visible,.feature:focus-visible{outline:3px solid #111;outline-offset:2px}
 </style>
-</head><body><a class="skip-link" href="#main">본문으로 건너뛰기</a><div class="wrap"><header><div class="logo">NEWSROOM.</div><nav class="nav" aria-label="주 메뉴"><a href="#home">HOME</a><a href="#latest">LATEST</a><a href="#topics">TOPICS</a><a href="#about">ABOUT</a></nav><div class="authbox" id="authBox"></div></header>
+<style id="v0021-public">
+/* 일반 방문자에게는 개발용 요소를 숨김. 주소 끝에 ?dev=1 을 붙여 열면 다시 보임 (?dev=0 으로 끔) */
+body:not(.dev) .devonly{display:none!important}
+</style>
+</head><body><script>
+(function(){try{
+  var q=location.search;
+  if(/[?&]dev=1\b/.test(q)) localStorage.setItem("nr_dev","1");
+  if(/[?&]dev=0\b/.test(q)) localStorage.removeItem("nr_dev");
+  if(localStorage.getItem("nr_dev")==="1") document.body.classList.add("dev");
+}catch(e){}})();
+</script><a class="skip-link" href="#main">본문으로 건너뛰기</a><div class="wrap"><header><div class="logo">NEWSROOM.</div><nav class="nav" aria-label="주 메뉴"><a href="#home">HOME</a><a href="#latest">LATEST</a><a href="#topics">TOPICS</a><a href="#about">ABOUT</a></nav><div class="authbox" id="authBox"></div></header>
 <main id="main" tabindex="-1"><section class="hero" id="home"><div class="eyebrow">EDITORIAL NEWS PLATFORM / 2026</div><h1>NEWS,<br>ONE CARD<br>AT A TIME.</h1><p>복잡한 뉴스를 한 장씩 넘겨보며 이해하는 에디토리얼 뉴스룸. 최신 이슈를 짧고 선명하게 정리합니다.</p></section>
 <section class="section" id="featured">
-<div class="sourcebar">
+<div class="sourcebar devonly">
   <div><strong>NEWS FEED</strong><div class="source-note"><span id="dbNote">Supabase 미연결 · 수집한 뉴스는 저장되지 않습니다</span></div></div>
   <div class="status demo" id="feedStatus">● DEMO MODE</div>
 </div>
-<div class="source-panel">
+<div class="source-panel devonly">
   데이터 흐름: <code>GDELT → NORMALIZER → SUPABASE(articles) → AI → SUPABASE(card_news) → NEWSROOM</code>
   <div style="margin-top:12px"><button class="sb-btn alt" onclick="toggleSb()">SUPABASE 설정</button> <span class="source-note">프로젝트: zgwjyksettploauvmkmo · publishable key만 입력</span></div>
+  <div style="margin-top:12px"><button class="sb-btn" onclick="genCards()">AI 카드뉴스 생성 (최대 3건)</button> <span class="source-note">관리자 토큰 필요 · AI 사용 비용이 발생합니다</span></div>
   <div class="sb-panel" id="sbPanel">
     <label>SUPABASE_URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
     <label>SUPABASE_PUBLISHABLE_KEY</label><input id="sbKey" placeholder="sb_publishable_..." autocomplete="off">
@@ -130,13 +150,14 @@ button:focus-visible,a:focus-visible,.feature:focus-visible{outline:3px solid #1
 <section class="section" id="latest">
 <div class="head"><h2>LATEST</h2><small>LIVE NEWS FEED</small></div>
 <div class="live-controls" id="topics">
-<button onclick="loadLiveNews()">↻ REFRESH NEWS</button>
+<button id="refreshBtn" onclick="loadLiveNews()">↻ REFRESH NEWS</button>
 <button class="alt" onclick="setTopic('all')">ALL</button>
 <button class="alt" onclick="setTopic('fashion')">FASHION</button>
 <button class="alt" onclick="setTopic('lifestyle')">LIFESTYLE</button>
 <button class="alt" onclick="setTopic('sports')">SPORTS</button>
 </div>
-<div class="live-status" id="liveStatus">뉴스 연결 준비 중...</div><div class="live-status">※ 기사 카드를 클릭하면 6장 카드뉴스가 열립니다. 현재 6장 구성은 UI 프로토타입이며, 실제 AI 생성은 후속 백엔드 단계에서 연결합니다.</div>
+<div class="refresh-msg" id="refreshMsg" role="status" aria-live="polite"></div>
+<div class="live-status devonly" id="liveStatus">뉴스 연결 준비 중...</div><div class="live-status devonly">※ 기사 카드를 클릭하면 6장 카드뉴스가 열립니다. 현재 6장 구성은 UI 프로토타입이며, 실제 AI 생성은 후속 백엔드 단계에서 연결합니다.</div>
 <div class="grid" id="grid"></div>
 </section></div>
 <section class="reader" id="about"><div class="wrap"><div class="head"><h2>HOW WE READ NEWS</h2><small>6 CARD EDITORIAL FLOW</small></div><div class="rgrid">
@@ -182,7 +203,7 @@ button:focus-visible,a:focus-visible,.feature:focus-visible{outline:3px solid #1
   <button id="authSubmit" onclick="submitAuth()">LOGIN</button><button class="close" onclick="closeAuth()">CLOSE</button>
   <div class="auth-note">Supabase Auth가 발급한 JWT로 로그인합니다. 로그인 정보는 이 브라우저에만 저장됩니다.</div>
 </div></div>
-<button class="admin" onclick="openEdit()">+ EDIT NEWS</button><div class="modal" id="modal"><div class="panel"><h2>NEWSROOM EDITOR</h2><p style="color:#666;font-size:13px">현재는 브라우저 저장형 미리보기입니다. 실제 최신 뉴스 자동 수집은 API/DB 연결 단계에서 붙입니다.</p><label>TITLE</label><input id="title"><label>CATEGORY</label><select id="cat"><option>TREND</option><option>CULTURE</option><option>FASHION</option><option>LIFESTYLE</option><option>DESIGN</option><option>TECH</option></select><label>DESCRIPTION</label><textarea id="desc" rows="5"></textarea><button onclick="save()">SAVE</button><button class="close" onclick="closeEdit()">CLOSE</button></div></div>
+<button class="admin devonly" onclick="openEdit()">+ EDIT NEWS</button><div class="modal" id="modal"><div class="panel"><h2>NEWSROOM EDITOR</h2><p style="color:#666;font-size:13px">현재는 브라우저 저장형 미리보기입니다. 실제 최신 뉴스 자동 수집은 API/DB 연결 단계에서 붙입니다.</p><label>TITLE</label><input id="title"><label>CATEGORY</label><select id="cat"><option>TREND</option><option>CULTURE</option><option>FASHION</option><option>LIFESTYLE</option><option>DESIGN</option><option>TECH</option></select><label>DESCRIPTION</label><textarea id="desc" rows="5"></textarea><button onclick="save()">SAVE</button><button class="close" onclick="closeEdit()">CLOSE</button></div></div>
 <script>
 
 let news=[
@@ -260,7 +281,7 @@ function renderLive(items){
 }
 
 
-/* ===== ver.0.0.20 : FEATURED 자동 슬라이드 (대표 기사 3~5개) ===== */
+/* ===== ver.0.0.22 : FEATURED 자동 슬라이드 (대표 기사 3~5개) ===== */
 let FEAT=[],featIdx=0,featTimer=null,featPaused=false,featHover=false;
 const FEAT_MS=6000;
 const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -309,7 +330,7 @@ function setFeatured(items){
 })();
 
 
-/* ===== ver.0.0.20 : 카드 키보드 접근 (Enter / Space) ===== */
+/* ===== ver.0.0.22 : 카드 키보드 접근 (Enter / Space) ===== */
 document.addEventListener("keydown",e=>{
   const c=e.target&&e.target.classList&&e.target.classList.contains("card")?e.target:null;
   if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}
@@ -321,6 +342,28 @@ document.addEventListener("click",e=>{
   t.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   history.replaceState(null,"",a.getAttribute("href"));
 });
+
+
+/* ===== ver.0.0.22 : AI 카드뉴스 생성 (개발자 모드 전용 버튼) ===== */
+async function genCards(){
+  const c=sbCfg();
+  if(!c.url||!c.key){alert("Supabase 설정이 필요합니다.");return}
+  let tok="";try{tok=sessionStorage.getItem("nr_admin_tok")||""}catch(e){}
+  if(!tok){tok=(prompt("관리자 토큰을 입력하세요 (Supabase Secrets의 ADMIN_TOKEN)")||"").trim();if(!tok)return}
+  const st=document.getElementById("liveStatus");
+  st.innerHTML="<strong>● AI</strong> · 카드뉴스 생성 중입니다. 기사 1건당 5~15초 걸립니다...";
+  let msg="";
+  try{
+    const r=await fetch(c.url+"/functions/v1/generate-cardnews",{method:"POST",headers:{apikey:c.key,"Content-Type":"application/json","x-admin-token":tok},body:JSON.stringify({limit:3})});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===401){try{sessionStorage.removeItem("nr_admin_tok")}catch(e){}throw new Error(j.error||"관리자 토큰이 올바르지 않습니다")}
+    if(!r.ok&&!j.message) throw new Error(j.error||("HTTP "+r.status));
+    try{sessionStorage.setItem("nr_admin_tok",tok)}catch(e){}
+    msg=j.message||j.error||"완료";
+  }catch(e){msg="생성 실패: "+(e.message==="Failed to fetch"?"서버에 접속하지 못했습니다":e.message)}
+  await loadLiveNews(false);
+  alert(msg);
+}
 
 /* ===== ver.0.0.5 : Supabase (REST) ===== */
 const sbStore={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
@@ -335,7 +378,7 @@ async function sbFetch(path,opt={}){
   if(!r.ok) throw new Error("SUPABASE_"+r.status+" "+(await r.text()).slice(0,140));
   return r.status===204?null:r.json().catch(()=>null);
 }
-/* ===== ver.0.0.20 : Supabase Auth (JWT) ===== */
+/* ===== ver.0.0.22 : Supabase Auth (JWT) ===== */
 const SESSION_KEY="nr_session";
 let authMode="login";
 function getSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch(e){return null}}
@@ -485,8 +528,16 @@ async function sbLoad(){
   return sbFetch("articles?select=*,card_news(status,cards)&order=published_at.desc.nullslast&limit=20"+f);
 }
 
+function refreshMsg(t,err){const m=document.getElementById("refreshMsg");if(!m)return;m.textContent=t||"";m.className="refresh-msg"+(err?" err":"");}
 async function loadLiveNews(collect=true){
   const status=document.getElementById("liveStatus");
+  const btn=document.getElementById("refreshBtn");
+  if(collect){refreshMsg("새 뉴스를 불러오는 중입니다…");if(btn)btn.disabled=true;}
+  try{ await loadLiveNewsInner(collect,status); }
+  finally{ if(btn)btn.disabled=false; }
+}
+let lastCollect={ok:null,inserted:0};
+async function loadLiveNewsInner(collect,status){
   if(sbReady()){
     try{
       let note="저장된 뉴스";
@@ -495,15 +546,18 @@ async function loadLiveNews(collect=true){
         try{
           const res=await sbCollect(activeTopic);
           note=res.message||`${res.fetched}건 수집 · 새로 저장 ${res.inserted}건 (중복 제외)`;
-        }catch(e){note="수집 실패 · 저장된 뉴스를 표시합니다 ("+e.message+")"}
+          lastCollect={ok:true,inserted:Number(res.inserted)||0};
+        }catch(e){note="수집 실패 · 저장된 뉴스를 표시합니다 ("+e.message+")";lastCollect={ok:false,inserted:0};}
       }
       const rows=await sbLoad();
       if(!rows.length&&!collect) return loadLiveNews(true);
       if(!rows.length) throw new Error("저장된 기사가 없습니다 · "+note);
       renderLive(rows.map(dbToNews));
+      if(collect){if(lastCollect.ok===false)refreshMsg("새 기사를 가져오지 못했습니다. 저장된 기사를 보여드립니다. 잠시 후 다시 눌러 주세요.",true);else if(lastCollect.inserted>0)refreshMsg(`새 기사 ${lastCollect.inserted}건을 추가했습니다.`);else refreshMsg("새로 추가된 기사가 없습니다. 이미 최신 상태입니다.");}
       status.innerHTML=`<strong>● SUPABASE</strong> · ${rows.length}개 기사 · ${esc(note)} · ${new Date().toLocaleString("ko-KR")}`;
     }catch(e){
       status.innerHTML="<strong>● FALLBACK</strong> · 기본 화면을 표시합니다. 원인: "+esc(e.message);
+      if(collect)refreshMsg("뉴스를 불러오지 못했습니다. 인터넷 연결을 확인하고 잠시 후 다시 눌러 주세요.",true);
       render();
     }
     return;
@@ -541,24 +595,39 @@ function render(){
 let viewerArticle=null;
 let viewerStep=0;
 
+function splitSentences(t){
+  const x=String(t||"").replace(/\s+/g," ").trim();
+  if(!x) return [];
+  const parts=x.split(/(?<=[.!?]["”’)]?)\s+/);
+  // 마지막 조각이 문장부호 없이 끝나면 요약이 잘린 것이므로 버린다
+  if(parts.length&&!/[.!?]["”’)]?$/.test(parts[parts.length-1])) parts.pop();
+  return parts.filter(p=>p.length>=8);
+}
+
 function buildCardStory(article){
   if(Array.isArray(article[8])&&article[8].length===6){
     const c0=article[1]||"NEWS",s0=article[5]||"NEWSROOM",u0=article[4]||"";
-    return article[8].map((c,i)=>({...c,order:c.order||i+1,category:c0,source:s0,url:u0}));
+    return article[8].map((c,i)=>({...c,order:c.order||i+1,category:c0,source:s0,url:u0,ai:true}));
   }
   const title=article[0]||"오늘의 뉴스";
   const category=article[1]||"NEWS";
   const desc=article[2]||"이 뉴스의 핵심 내용을 정리합니다.";
   const source=article[5]||"NEWSROOM";
   const url=article[4]||"";
-  return [
-    {type:"COVER",title:title,body:`오늘 뉴스룸이 주목한 ${category.toLowerCase()} 이슈입니다. 무엇이 화제가 되었는지 한 문장으로 시작합니다.`},
-    {type:"BACKGROUND",title:"왜 지금 이 이야기가 나왔을까?",body:`${desc} 이 이슈를 이해하려면 기사에 담긴 배경과 최근 흐름을 함께 살펴볼 필요가 있습니다.`},
-    {type:"KEY POINT",title:"핵심은 무엇일까?",body:`가장 먼저 확인해야 할 것은 기사에서 다루는 변화의 핵심입니다. 세부 내용은 원문을 기준으로 확인할 수 있습니다.`},
-    {type:"ISSUE",title:"무엇이 달라지고 있을까?",body:`이번 뉴스가 보여주는 변화가 관련 분야와 일상에 어떤 영향을 줄 수 있는지 핵심 쟁점을 중심으로 정리합니다.`},
-    {type:"NOW",title:"지금은 어떤 상황일까?",body:`현재 확인 가능한 기사 시점의 상황을 중심으로 봅니다. 이후의 변화는 추가 보도에 따라 달라질 수 있습니다.`},
-    {type:"SUMMARY",title:"한 문장으로 정리하면",body:`${title} — 지금 알아야 할 핵심을 짧게 읽고, 더 자세한 내용은 원문에서 확인하세요.`}
-  ].map((c,i)=>({...c,order:i+1,category,source,url}));
+  const S=splitSentences(article[2]);
+  const g=i=>S[i]||"";
+  // 가진 문장만 슬라이드로 만들고, 내용이 없는 칸은 만들지 않는다. "원문에서 확인"은 항상 마지막 한 장.
+  const list=[{type:"COVER",title:title,body:`${category} · ${source}`}];
+  if(S.length===1){
+    list.push({type:"KEY POINT",title:g(0),body:""});
+  }else if(S.length>1){
+    list.push({type:"BACKGROUND",title:g(0),body:""});
+    list.push({type:"KEY POINT",title:g(1),body:g(2)});
+    if(g(3)) list.push({type:"ISSUE",title:g(3),body:""});
+    if(g(4)) list.push({type:"NOW",title:g(4),body:""});
+  }
+  list.push({type:"SUMMARY",title:"원문에서 확인",body:"자세한 내용은 원문에서 확인하세요."});
+  return list.map((c,i)=>({...c,order:i+1,category,source,url}));
 }
 
 function openCardNews(article){
@@ -574,12 +643,16 @@ function openCardNews(article){
 function renderViewerCard(){
   const c=viewerArticle[viewerStep];
   const num=String(c.order).padStart(2,"0");
-  document.getElementById("viewerCounter").textContent=`${num} / 06`;
-  document.getElementById("viewerIndex").textContent=`${num} / 06`;
+  const tot=String(viewerArticle.length).padStart(2,"0");
+  document.getElementById("viewerCounter").textContent=`${num} / ${tot}`;
+  document.getElementById("viewerIndex").textContent=`${num} / ${tot}`;
   document.getElementById("viewerType").textContent=c.type;
-  document.getElementById("viewerTitle").textContent=c.title;
+  const vt=document.getElementById("viewerTitle");
+  vt.textContent=c.title;
+  const n=[...c.title].length;
+  vt.className=n<=14?"":(n<=30?"m":"l");
   document.getElementById("viewerBody").textContent=c.body;
-  document.getElementById("viewerSource").textContent=c.source ? `SOURCE · ${c.source}${c.url ? " · "+c.url : ""}` : "";
+  document.getElementById("viewerSource").textContent=(c.ai?"AI가 기사 제목과 요약을 바탕으로 정리한 카드입니다. 정확한 내용은 원문에서 확인하세요.  ":"")+(c.source ? `SOURCE · ${c.source}${c.url ? " · "+c.url : ""}` : "");
   document.getElementById("viewerPrev").disabled=viewerStep===0;
   document.getElementById("viewerNext").disabled=viewerStep===viewerArticle.length-1;
 }
