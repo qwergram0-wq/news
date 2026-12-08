@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.25</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.29</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#111;font-family:Arial,"Noto Sans KR",sans-serif}.wrap{max-width:1200px;margin:auto;padding:0 24px}header{height:80px;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.nav{display:flex;gap:25px;font-size:11px;font-weight:700;letter-spacing:.12em}.hero{padding:75px 0;border-bottom:1px solid #111}.eyebrow,.tag{font-size:10px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(55px,9vw,105px);line-height:.87;letter-spacing:-.075em;margin:18px 0}.hero p{max-width:550px;color:#666;line-height:1.8}.section{padding:55px 0;border-bottom:1px solid #111}.head{display:flex;justify-content:space-between;margin-bottom:22px}.head h2{margin:0;font-size:28px;letter-spacing:-.05em}.head small{color:#777}.feature{display:grid;grid-template-columns:1.3fr .7fr;border:1px solid #111;background:#fff;min-height:410px}.feature-img{background:linear-gradient(135deg,#263b35,#d9c9a8);display:flex;align-items:end;padding:25px;color:#fff;font-size:10px;letter-spacing:.15em}.feature-copy{padding:35px;display:flex;flex-direction:column;justify-content:space-between}.feature h3{font-size:40px;line-height:1.05;letter-spacing:-.06em}.feature p,.card p{color:#666;line-height:1.7;font-size:13px}.meta{font-size:10px;color:#777;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid #111;padding:20px;min-height:330px}.visual{height:130px;margin:-20px -20px 20px;background:linear-gradient(135deg,#ddd,#888)}.v2{background:linear-gradient(135deg,#e4d6c8,#34383c)}.v3{background:linear-gradient(135deg,#203236,#a7b9a8)}.v4{background:linear-gradient(135deg,#d9c5b7,#eee)}.v5{background:linear-gradient(135deg,#b7c0c5,#444)}.v6{background:linear-gradient(135deg,#e8dcb6,#8b7660)}.card h3{font-size:23px;line-height:1.1;letter-spacing:-.05em}.reader{background:#111;color:#fff;padding:60px 0}.reader .head{border-bottom:1px solid #444;padding-bottom:20px}.reader small{color:#aaa}.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.story{border:1px solid #555;padding:28px;min-height:220px}.story h3{font-size:30px;line-height:1.05;letter-spacing:-.05em}.story p{color:#aaa;font-size:13px;line-height:1.7}footer{padding:30px 0;display:flex;justify-content:space-between;color:#777;font-size:10px}.admin{position:fixed;right:20px;bottom:20px;background:#111;color:#fff;border:0;padding:14px 18px;font-weight:800;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}.panel{background:#fff;width:min(680px,92vw);padding:28px}.panel input,.panel textarea,.panel select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #aaa}.panel button{padding:11px 16px;background:#111;color:#fff;border:0}.close{background:#fff!important;color:#111!important;border:1px solid #111!important;margin-left:7px}@media(max-width:750px){.feature,.grid,.rgrid{grid-template-columns:1fr}.nav{gap:10px}.hero{padding:55px 0}.feature-img{min-height:240px}}
 </style>
 <style id="v002-styles">
@@ -21,6 +21,16 @@
 </style>
 
 <style id="v004-card-viewer">
+/* ===== ver.0.0.28 : 사진을 자르지 않고 통째로 보여줌 (남는 양옆은 같은 사진을 흐리게 채움) ===== */
+/* ===== ver.0.0.27 : 사진 잘림 완화 (칸 비율 16:10, 기준 위치를 맨 위로 = 머리가 안 잘림) ===== */
+/* ===== ver.0.0.26 : 카드 슬라이드에 기사 사진 (표지는 크게, 나머지는 얇은 띠) ===== */
+.vc-photo{display:none;position:relative;background:#222;overflow:hidden;margin:0 0 22px}
+.vc-photo.cover,.vc-photo.slim{display:block}
+.vc-photo.cover{height:clamp(220px,40vh,340px)}
+.vc-photo.slim{height:150px}
+.vc-photo img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.vc-photo img.bg{object-fit:cover;filter:blur(18px) brightness(.7);transform:scale(1.2)}
+.vc-photo img.fg{object-fit:contain}
 /* ===== ver.0.0.25 : 슬라이드 좌우 화살표 (카드 옆에 ‹ ›) ===== */
 .vnav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1px solid #888;background:#111;color:#fff;font-size:30px;line-height:1;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0 0 4px}
 .vnav:hover{background:#fff;color:#111}
@@ -94,7 +104,7 @@
 .feat-slides{position:absolute;inset:0}
 .feat-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .feat-slide.on{opacity:1}
-.feat-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .feat-label{position:absolute;left:25px;bottom:25px;z-index:2;color:#fff;font-size:10px;letter-spacing:.15em}
 .feat-ctrl{position:absolute;left:0;bottom:0;z-index:3;display:flex;align-items:stretch;background:#111;color:#fff}
 .feat-ctrl button,.feat-ctrl span{background:#111;color:#fff;border:0;border-right:1px solid #444;padding:11px 14px;font:800 10px/1 Arial,sans-serif;letter-spacing:.12em;cursor:pointer}
@@ -102,8 +112,10 @@
 .feat-ctrl button:hover{background:#fff;color:#111}
 #ftDesc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 /* 카드 썸네일 사진 */
-.visual{position:relative;overflow:hidden;height:180px}
-.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visual{position:relative;overflow:hidden;height:auto;aspect-ratio:16/10}
+.visual img{position:absolute;inset:0;width:100%;height:100%}
+.visual img.bg{object-fit:cover;filter:blur(16px) brightness(.75);transform:scale(1.15)}
+.visual img.fg{object-fit:contain}
 @media(max-width:750px){.feature-img{min-height:260px}}
 @media(prefers-reduced-motion:reduce){.feat-slide{transition:none}}
 </style>
@@ -191,6 +203,7 @@ body:not(.dev) .devonly{display:none!important}
     <button class="vnav vnext" id="vNextSide" onclick="nextCard()" aria-label="다음 카드">›</button>
     <article class="viewer-card">
       <div>
+        <div class="vc-photo" id="viewerPhoto"></div>
         <div class="vc-index" id="viewerIndex">01 / 06</div>
         <div class="vc-type" id="viewerType">COVER</div>
         <h2 id="viewerTitle"></h2>
@@ -280,7 +293,7 @@ function renderLive(items){
   }
   grid.innerHTML=items.map((n,i)=>`
     <article class="card" tabindex="0" onclick="openCardNews(LIVE[${i}])">
-      <div class="visual ${n[3]}">${n[9]?`<img src="${esc(n[9])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>
+      <div class="visual ${n[3]}">${n[9]?`<img class="bg" src="${esc(n[9])}" alt="" loading="lazy" referrerpolicy="no-referrer" aria-hidden="true"><img class="fg" src="${esc(n[9])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=''">`:""}</div>
       <div class="tag">${esc(n[1])}</div>
       <h3>${esc(n[0])}</h3>
       <p>${esc(n[2])}</p>
@@ -618,7 +631,7 @@ function splitSentences(t){
 function buildCardStory(article){
   if(Array.isArray(article[8])&&article[8].length===6){
     const c0=article[1]||"NEWS",s0=article[5]||"NEWSROOM",u0=article[4]||"";
-    return article[8].map((c,i)=>({...c,order:c.order||i+1,category:c0,source:s0,url:u0,ai:true}));
+    return article[8].map((c,i)=>({...c,order:c.order||i+1,category:c0,source:s0,url:u0,ai:true,img:article[9]||""}));
   }
   const title=article[0]||"오늘의 뉴스";
   const category=article[1]||"NEWS";
@@ -638,7 +651,7 @@ function buildCardStory(article){
     if(g(4)) list.push({type:"NOW",title:g(4),body:""});
   }
   list.push({type:"SUMMARY",title:"원문에서 확인",body:"자세한 내용은 원문에서 확인하세요."});
-  return list.map((c,i)=>({...c,order:i+1,category,source,url}));
+  return list.map((c,i)=>({...c,order:i+1,category,source,url,img:article[9]||""}));
 }
 
 function openCardNews(article){
@@ -658,6 +671,18 @@ function renderViewerCard(){
   document.getElementById("viewerCounter").textContent=`${num} / ${tot}`;
   document.getElementById("viewerIndex").textContent=`${num} / ${tot}`;
   document.getElementById("viewerType").textContent=c.type;
+  const vp=document.getElementById("viewerPhoto");
+  vp.innerHTML="";vp.className="vc-photo";
+  if(c.img){
+    ["bg","fg"].forEach(k=>{
+      const im=document.createElement("img");
+      im.className=k;im.alt="";im.referrerPolicy="no-referrer";
+      im.onerror=()=>{vp.innerHTML="";vp.className="vc-photo"};
+      im.src=c.img;
+      vp.appendChild(im);
+    });
+    vp.className="vc-photo "+(viewerStep===0?"cover":"slim");
+  }
   const vt=document.getElementById("viewerTitle");
   vt.textContent=c.title;
   const n=[...c.title].length;
