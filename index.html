@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.32</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.33</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#111;font-family:Arial,"Noto Sans KR",sans-serif}.wrap{max-width:1200px;margin:auto;padding:0 24px}header{height:80px;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.nav{display:flex;gap:25px;font-size:11px;font-weight:700;letter-spacing:.12em}.hero{padding:75px 0;border-bottom:1px solid #111}.eyebrow,.tag{font-size:10px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(55px,9vw,105px);line-height:.87;letter-spacing:-.075em;margin:18px 0}.hero p{max-width:550px;color:#666;line-height:1.8}.section{padding:55px 0;border-bottom:1px solid #111}.head{display:flex;justify-content:space-between;margin-bottom:22px}.head h2{margin:0;font-size:28px;letter-spacing:-.05em}.head small{color:#777}.feature{display:grid;grid-template-columns:1.3fr .7fr;border:1px solid #111;background:#fff;min-height:410px}.feature-img{background:linear-gradient(135deg,#263b35,#d9c9a8);display:flex;align-items:end;padding:25px;color:#fff;font-size:10px;letter-spacing:.15em}.feature-copy{padding:35px;display:flex;flex-direction:column;justify-content:space-between}.feature h3{font-size:40px;line-height:1.05;letter-spacing:-.06em}.feature p,.card p{color:#666;line-height:1.7;font-size:13px}.meta{font-size:10px;color:#777;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid #111;padding:20px;min-height:330px}.visual{height:130px;margin:-20px -20px 20px;background:linear-gradient(135deg,#ddd,#888)}.v2{background:linear-gradient(135deg,#e4d6c8,#34383c)}.v3{background:linear-gradient(135deg,#203236,#a7b9a8)}.v4{background:linear-gradient(135deg,#d9c5b7,#eee)}.v5{background:linear-gradient(135deg,#b7c0c5,#444)}.v6{background:linear-gradient(135deg,#e8dcb6,#8b7660)}.card h3{font-size:23px;line-height:1.1;letter-spacing:-.05em}.reader{background:#111;color:#fff;padding:60px 0}.reader .head{border-bottom:1px solid #444;padding-bottom:20px}.reader small{color:#aaa}.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.story{border:1px solid #555;padding:28px;min-height:220px}.story h3{font-size:30px;line-height:1.05;letter-spacing:-.05em}.story p{color:#aaa;font-size:13px;line-height:1.7}footer{padding:30px 0;display:flex;justify-content:space-between;color:#777;font-size:10px}.admin{position:fixed;right:20px;bottom:20px;background:#111;color:#fff;border:0;padding:14px 18px;font-weight:800;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}.panel{background:#fff;width:min(680px,92vw);padding:28px}.panel input,.panel textarea,.panel select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #aaa}.panel button{padding:11px 16px;background:#111;color:#fff;border:0}.close{background:#fff!important;color:#111!important;border:1px solid #111!important;margin-left:7px}@media(max-width:750px){.feature,.grid,.rgrid{grid-template-columns:1fr}.nav{gap:10px}.hero{padding:55px 0}.feature-img{min-height:240px}}
 </style>
 <style id="v002-styles">
@@ -143,6 +143,22 @@ button.story.cat .go{margin-top:auto;font-size:12px;font-weight:800;letter-spaci
 .live-controls button.on{background:#111;color:#fff}
 @media(max-width:700px){.cats{grid-template-columns:1fr}}
 </style>
+<style id="v0033-featmini">
+#featMini{position:fixed;top:0;left:0;right:0;z-index:90;background:#111;color:#fff;border-bottom:1px solid #444;transform:translateY(-110%);transition:transform .25s ease;pointer-events:none}
+#featMini.show{transform:none;pointer-events:auto}
+#featMini .fm{max-width:1200px;margin:auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:14px}
+#featMini .fm-open{flex:1;min-width:0;display:flex;align-items:center;gap:14px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
+#featMini .fm-img{width:80px;height:48px;flex:none;background:#333 center/cover no-repeat;border:1px solid #555}
+#featMini .fm-txt{min-width:0;display:flex;flex-direction:column;gap:4px}
+#featMini .fm-tag{font-size:10px;font-weight:800;letter-spacing:.15em;color:#bbb}
+#featMini .fm-title{font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#featMini .fm-btn{flex:none;width:36px;height:36px;border:1px solid #666;background:transparent;color:#fff;font-size:16px;cursor:pointer}
+#featMini .fm-btn:hover,#featMini .fm-open:hover .fm-title{background:#fff;color:#111}
+#featMini .fm-open:hover .fm-title{background:none;text-decoration:underline}
+#featMini .fm-cnt{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;color:#bbb}
+@media(max-width:700px){#featMini .fm{height:48px;padding:0 14px;gap:10px}#featMini .fm-img,#featMini .fm-cnt,#featMini .fm-nav{display:none}#featMini .fm-title{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#featMini{transition:none}}
+</style>
 </head><body><script>
 (function(){try{
   var q=location.search;
@@ -150,7 +166,13 @@ button.story.cat .go{margin-top:auto;font-size:12px;font-weight:800;letter-spaci
   if(/[?&]dev=0\b/.test(q)) localStorage.removeItem("nr_dev");
   if(localStorage.getItem("nr_dev")==="1") document.body.classList.add("dev");
 }catch(e){}})();
-</script><a class="skip-link" href="#main">본문으로 건너뛰기</a><div class="wrap"><header><div class="logo">NEWSROOM.</div><nav class="nav" aria-label="주 메뉴"><a href="#home">HOME</a><a href="#latest">LATEST</a><a href="#topics">TOPICS</a><a href="#about">ABOUT</a></nav><div class="authbox" id="authBox"></div></header>
+</script><div id="featMini" aria-label="오늘의 기사"><div class="fm">
+<button class="fm-open" id="fmOpen" aria-label="이 기사 카드뉴스 열기"><span class="fm-img" id="fmImg"></span><span class="fm-txt"><span class="fm-tag" id="fmTag"></span><span class="fm-title" id="fmTitle"></span></span></button>
+<span class="fm-cnt" id="fmCnt"></span>
+<button class="fm-btn fm-nav" id="fmPrev" aria-label="이전 기사">←</button><button class="fm-btn fm-nav" id="fmNext" aria-label="다음 기사">→</button>
+<button class="fm-btn" id="fmClose" aria-label="상단 기사 띠 닫기">✕</button>
+</div></div>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a><div class="wrap"><header><div class="logo">NEWSROOM.</div><nav class="nav" aria-label="주 메뉴"><a href="#home">HOME</a><a href="#latest">LATEST</a><a href="#topics">TOPICS</a><a href="#about">ABOUT</a></nav><div class="authbox" id="authBox"></div></header>
 <main id="main" tabindex="-1"><section class="hero" id="home"><div class="eyebrow">EDITORIAL NEWS PLATFORM / 2026</div><h1>NEWS,<br>ONE CARD<br>AT A TIME.</h1><p>복잡한 뉴스를 한 장씩 넘겨보며 이해하는 에디토리얼 뉴스룸. 최신 이슈를 짧고 선명하게 정리합니다.</p></section>
 <section class="section" id="featured">
 <div class="sourcebar devonly">
@@ -328,7 +350,7 @@ function featStop(){
 }
 function featTick(){
   clearInterval(featTimer);featTimer=null;
-  if(FEAT.length<2||featPaused||featHover) return;
+  if(FEAT.length<2||featPaused||featHover||window.fmOn) return;
   featTimer=setInterval(()=>{if(!document.hidden)featShow(featIdx+1)},FEAT_MS);
 }
 function featShow(i){
@@ -339,6 +361,7 @@ function featShow(i){
   ftCat.textContent=n[1];ftTitle.textContent=n[0];ftDesc.textContent=n[2];
   document.getElementById("featMeta").textContent=[n[5],n[6]].filter(Boolean).join(" · ");
   document.getElementById("featCount").textContent=String(featIdx+1).padStart(2,"0")+" / "+String(FEAT.length).padStart(2,"0");
+  if(window.fmUpdate)fmUpdate();
 }
 function setFeatured(items){
   featStop();
@@ -363,6 +386,43 @@ function setFeatured(items){
    ["featToggle",()=>{featPaused=!featPaused;document.getElementById("featToggle").textContent=featPaused?"PLAY":"PAUSE";document.getElementById("featToggle").setAttribute("aria-label",featPaused?"자동 넘김 재생":"자동 넘김 멈춤");featTick()}]
   ].forEach(([id,fn])=>{const b=document.getElementById(id);b.addEventListener("click",e=>{stop(e);fn()})});
 })();
+
+/* ===== ver.0.0.33 : FEATURED 상단 고정 띠 (스크롤하면 위쪽에 작게 따라옴) ===== */
+(function(){
+  const bar=document.getElementById("featMini"),box=document.querySelector(".feature");
+  if(!bar||!box) return;
+  let closed=false,past=false;
+  try{closed=sessionStorage.getItem("nr_fm_closed")==="1"}catch(e){}
+  const $=id=>document.getElementById(id);
+  window.fmUpdate=function(){
+    if(!FEAT.length) return;
+    const n=FEAT[featIdx];
+    $("fmTag").textContent=n[1]||"";$("fmTitle").textContent=n[0]||"";
+    $("fmImg").style.backgroundImage=n[9]?'url("'+String(n[9]).replace(/["\\\n]/g,"")+'")':"none";
+    $("fmCnt").textContent=String(featIdx+1).padStart(2,"0")+" / "+String(FEAT.length).padStart(2,"0");
+    $("fmPrev").hidden=$("fmNext").hidden=FEAT.length<2;
+    sync();
+  };
+  function sync(){
+    const on=past&&!closed&&FEAT.length>0;
+    bar.classList.toggle("show",on);
+    bar.setAttribute("aria-hidden",on?"false":"true");
+    bar.querySelectorAll("button").forEach(b=>b.tabIndex=on?0:-1);
+    window.fmOn=on; // 띠가 보이는 동안 자동 넘김을 멈춤
+    featTick();
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(es=>{
+      const e=es[0];past=!e.isIntersecting&&e.boundingClientRect.bottom<0;sync();
+    },{threshold:0}).observe(box);
+  }
+  $("fmOpen").onclick=()=>{if(FEAT.length)openCardNews(FEAT[featIdx])};
+  $("fmPrev").onclick=()=>{featShow(featIdx-1)};
+  $("fmNext").onclick=()=>{featShow(featIdx+1)};
+  $("fmClose").onclick=()=>{closed=true;try{sessionStorage.setItem("nr_fm_closed","1")}catch(e){};sync()};
+  bar.setAttribute("aria-hidden","true");bar.querySelectorAll("button").forEach(b=>b.tabIndex=-1);
+})();
+
 
 
 /* ===== ver.0.0.22 : 카드 키보드 접근 (Enter / Space) ===== */
