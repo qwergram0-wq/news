@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.29</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.30</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#111;font-family:Arial,"Noto Sans KR",sans-serif}.wrap{max-width:1200px;margin:auto;padding:0 24px}header{height:80px;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.nav{display:flex;gap:25px;font-size:11px;font-weight:700;letter-spacing:.12em}.hero{padding:75px 0;border-bottom:1px solid #111}.eyebrow,.tag{font-size:10px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(55px,9vw,105px);line-height:.87;letter-spacing:-.075em;margin:18px 0}.hero p{max-width:550px;color:#666;line-height:1.8}.section{padding:55px 0;border-bottom:1px solid #111}.head{display:flex;justify-content:space-between;margin-bottom:22px}.head h2{margin:0;font-size:28px;letter-spacing:-.05em}.head small{color:#777}.feature{display:grid;grid-template-columns:1.3fr .7fr;border:1px solid #111;background:#fff;min-height:410px}.feature-img{background:linear-gradient(135deg,#263b35,#d9c9a8);display:flex;align-items:end;padding:25px;color:#fff;font-size:10px;letter-spacing:.15em}.feature-copy{padding:35px;display:flex;flex-direction:column;justify-content:space-between}.feature h3{font-size:40px;line-height:1.05;letter-spacing:-.06em}.feature p,.card p{color:#666;line-height:1.7;font-size:13px}.meta{font-size:10px;color:#777;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid #111;padding:20px;min-height:330px}.visual{height:130px;margin:-20px -20px 20px;background:linear-gradient(135deg,#ddd,#888)}.v2{background:linear-gradient(135deg,#e4d6c8,#34383c)}.v3{background:linear-gradient(135deg,#203236,#a7b9a8)}.v4{background:linear-gradient(135deg,#d9c5b7,#eee)}.v5{background:linear-gradient(135deg,#b7c0c5,#444)}.v6{background:linear-gradient(135deg,#e8dcb6,#8b7660)}.card h3{font-size:23px;line-height:1.1;letter-spacing:-.05em}.reader{background:#111;color:#fff;padding:60px 0}.reader .head{border-bottom:1px solid #444;padding-bottom:20px}.reader small{color:#aaa}.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.story{border:1px solid #555;padding:28px;min-height:220px}.story h3{font-size:30px;line-height:1.05;letter-spacing:-.05em}.story p{color:#aaa;font-size:13px;line-height:1.7}footer{padding:30px 0;display:flex;justify-content:space-between;color:#777;font-size:10px}.admin{position:fixed;right:20px;bottom:20px;background:#111;color:#fff;border:0;padding:14px 18px;font-weight:800;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}.panel{background:#fff;width:min(680px,92vw);padding:28px}.panel input,.panel textarea,.panel select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #aaa}.panel button{padding:11px 16px;background:#111;color:#fff;border:0}.close{background:#fff!important;color:#111!important;border:1px solid #111!important;margin-left:7px}@media(max-width:750px){.feature,.grid,.rgrid{grid-template-columns:1fr}.nav{gap:10px}.hero{padding:55px 0}.feature-img{min-height:240px}}
 </style>
 <style id="v002-styles">
@@ -133,6 +133,16 @@ button:focus-visible,a:focus-visible,.feature:focus-visible{outline:3px solid #1
 /* 일반 방문자에게는 개발용 요소를 숨김. 주소 끝에 ?dev=1 을 붙여 열면 다시 보임 (?dev=0 으로 끔) */
 body:not(.dev) .devonly{display:none!important}
 </style>
+<style id="v0030-cats">
+.cats{grid-template-columns:repeat(2,1fr)}
+button.story.cat{background:transparent;color:#fff;text-align:left;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s;min-height:180px;display:flex;flex-direction:column;align-items:flex-start}
+button.story.cat:hover,button.story.cat:focus-visible{background:#fff;color:#111;border-color:#fff;outline:none}
+button.story.cat:hover p,button.story.cat:focus-visible p{color:#555}
+button.story.cat h3{margin:14px 0 8px}
+button.story.cat .go{margin-top:auto;font-size:12px;font-weight:800;letter-spacing:.08em}
+.live-controls button.on{background:#111;color:#fff}
+@media(max-width:700px){.cats{grid-template-columns:1fr}}
+</style>
 </head><body><script>
 (function(){try{
   var q=location.search;
@@ -181,13 +191,11 @@ body:not(.dev) .devonly{display:none!important}
 <div class="live-status devonly" id="liveStatus">뉴스 연결 준비 중...</div><div class="live-status devonly">※ 기사 카드를 클릭하면 6장 카드뉴스가 열립니다. 현재 6장 구성은 UI 프로토타입이며, 실제 AI 생성은 후속 백엔드 단계에서 연결합니다.</div>
 <div class="grid" id="grid"></div>
 </section></div>
-<section class="reader" id="about"><div class="wrap"><div class="head"><h2>HOW WE READ NEWS</h2><small>6 CARD EDITORIAL FLOW</small></div><div class="rgrid">
-<div class="story"><div class="tag">01 / COVER</div><h3>한 문장으로 오늘의 이슈를 엽니다.</h3><p>가장 중요한 변화가 무엇인지 먼저 보여줍니다.</p></div>
-<div class="story"><div class="tag">02 / BACKGROUND</div><h3>왜 지금 이 이야기가 나왔을까?</h3><p>배경과 맥락을 짧게 설명합니다.</p></div>
-<div class="story"><div class="tag">03 / KEY POINT</div><h3>숫자와 사실로 핵심만 짚습니다.</h3><p>확인 가능한 주요 정보를 정리합니다.</p></div>
-<div class="story"><div class="tag">04 / ISSUE</div><h3>무엇이 달라지고 있을까?</h3><p>사건이나 트렌드가 만드는 변화를 보여줍니다.</p></div>
-<div class="story"><div class="tag">05 / NOW</div><h3>현재의 상황을 한눈에 봅니다.</h3><p>최근 흐름과 현재 상황을 정리합니다.</p></div>
-<div class="story"><div class="tag">06 / SUMMARY</div><h3>마지막에는 한 문장으로 끝냅니다.</h3><p>읽고 기억해야 할 핵심을 남깁니다.</p></div>
+<section class="reader" id="about"><div class="wrap"><div class="head"><h2>BROWSE BY CATEGORY</h2><small>관심 있는 분야만 골라 보기</small></div><div class="rgrid cats">
+<button class="story cat" onclick="goTopic('fashion')"><div class="tag">01 / FASHION</div><h3>패션</h3><p>컬렉션, 브랜드, 디자이너 소식</p><span class="go">기사 보러 가기 →</span></button>
+<button class="story cat" onclick="goTopic('lifestyle')"><div class="tag">02 / LIFESTYLE</div><h3>라이프스타일</h3><p>공간, 여행, 웰니스, 새로운 취향</p><span class="go">기사 보러 가기 →</span></button>
+<button class="story cat" onclick="goTopic('sports')"><div class="tag">03 / SPORTS</div><h3>스포츠</h3><p>경기, 선수, 리그 소식</p><span class="go">기사 보러 가기 →</span></button>
+<button class="story cat" onclick="goTopic('all')"><div class="tag">04 / ALL</div><h3>전체</h3><p>모든 분야의 최신 기사</p><span class="go">기사 보러 가기 →</span></button>
 </div></div></section></main><div class="wrap"><footer><span>NEWSROOM. / EDITORIAL NEWS</span><span>AUTO NEWS SYSTEM · PREVIEW</span></footer></div>
 
 <div class="card-viewer" id="cardViewer" aria-hidden="true">
@@ -242,7 +250,10 @@ let activeTopic="all";
 const gdeltBase="https://api.gdeltproject.org/api/v2/doc/doc";
 
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
-function setTopic(t){activeTopic=t;loadLiveNews(false);}
+function markTopic(){document.querySelectorAll('#topics button.alt').forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/setTopic\('(\w+)'\)/);b.classList.toggle('on',!!m&&m[1]===activeTopic);});}
+function setTopic(t){activeTopic=t;markTopic();loadLiveNews(false);}
+function goTopic(t){setTopic(t);const el=document.getElementById('latest');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',markTopic);
 
 function queryFor(topic){
   const map={
