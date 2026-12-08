@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.30</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEWSROOM. — ver.0.0.31</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#111;font-family:Arial,"Noto Sans KR",sans-serif}.wrap{max-width:1200px;margin:auto;padding:0 24px}header{height:80px;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.nav{display:flex;gap:25px;font-size:11px;font-weight:700;letter-spacing:.12em}.hero{padding:75px 0;border-bottom:1px solid #111}.eyebrow,.tag{font-size:10px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(55px,9vw,105px);line-height:.87;letter-spacing:-.075em;margin:18px 0}.hero p{max-width:550px;color:#666;line-height:1.8}.section{padding:55px 0;border-bottom:1px solid #111}.head{display:flex;justify-content:space-between;margin-bottom:22px}.head h2{margin:0;font-size:28px;letter-spacing:-.05em}.head small{color:#777}.feature{display:grid;grid-template-columns:1.3fr .7fr;border:1px solid #111;background:#fff;min-height:410px}.feature-img{background:linear-gradient(135deg,#263b35,#d9c9a8);display:flex;align-items:end;padding:25px;color:#fff;font-size:10px;letter-spacing:.15em}.feature-copy{padding:35px;display:flex;flex-direction:column;justify-content:space-between}.feature h3{font-size:40px;line-height:1.05;letter-spacing:-.06em}.feature p,.card p{color:#666;line-height:1.7;font-size:13px}.meta{font-size:10px;color:#777;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid #111;padding:20px;min-height:330px}.visual{height:130px;margin:-20px -20px 20px;background:linear-gradient(135deg,#ddd,#888)}.v2{background:linear-gradient(135deg,#e4d6c8,#34383c)}.v3{background:linear-gradient(135deg,#203236,#a7b9a8)}.v4{background:linear-gradient(135deg,#d9c5b7,#eee)}.v5{background:linear-gradient(135deg,#b7c0c5,#444)}.v6{background:linear-gradient(135deg,#e8dcb6,#8b7660)}.card h3{font-size:23px;line-height:1.1;letter-spacing:-.05em}.reader{background:#111;color:#fff;padding:60px 0}.reader .head{border-bottom:1px solid #444;padding-bottom:20px}.reader small{color:#aaa}.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.story{border:1px solid #555;padding:28px;min-height:220px}.story h3{font-size:30px;line-height:1.05;letter-spacing:-.05em}.story p{color:#aaa;font-size:13px;line-height:1.7}footer{padding:30px 0;display:flex;justify-content:space-between;color:#777;font-size:10px}.admin{position:fixed;right:20px;bottom:20px;background:#111;color:#fff;border:0;padding:14px 18px;font-weight:800;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}.panel{background:#fff;width:min(680px,92vw);padding:28px}.panel input,.panel textarea,.panel select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #aaa}.panel button{padding:11px 16px;background:#111;color:#fff;border:0}.close{background:#fff!important;color:#111!important;border:1px solid #111!important;margin-left:7px}@media(max-width:750px){.feature,.grid,.rgrid{grid-template-columns:1fr}.nav{gap:10px}.hero{padding:55px 0}.feature-img{min-height:240px}}
 </style>
 <style id="v002-styles">
@@ -183,7 +183,7 @@ button.story.cat .go{margin-top:auto;font-size:12px;font-weight:800;letter-spaci
 <div class="live-controls" id="topics">
 <button id="refreshBtn" onclick="loadLiveNews()">↻ REFRESH NEWS</button>
 <button class="alt" onclick="setTopic('all')">ALL</button>
-<button class="alt" onclick="setTopic('fashion')">FASHION</button>
+<button class="alt" onclick="setTopic('beauty')">BEAUTY</button>
 <button class="alt" onclick="setTopic('lifestyle')">LIFESTYLE</button>
 <button class="alt" onclick="setTopic('sports')">SPORTS</button>
 </div>
@@ -192,7 +192,7 @@ button.story.cat .go{margin-top:auto;font-size:12px;font-weight:800;letter-spaci
 <div class="grid" id="grid"></div>
 </section></div>
 <section class="reader" id="about"><div class="wrap"><div class="head"><h2>BROWSE BY CATEGORY</h2><small>관심 있는 분야만 골라 보기</small></div><div class="rgrid cats">
-<button class="story cat" onclick="goTopic('fashion')"><div class="tag">01 / FASHION</div><h3>패션</h3><p>컬렉션, 브랜드, 디자이너 소식</p><span class="go">기사 보러 가기 →</span></button>
+<button class="story cat" onclick="goTopic('beauty')"><div class="tag">01 / BEAUTY</div><h3>뷰티</h3><p>스킨케어, 메이크업, 헤어, 뷰티 트렌드</p><span class="go">기사 보러 가기 →</span></button>
 <button class="story cat" onclick="goTopic('lifestyle')"><div class="tag">02 / LIFESTYLE</div><h3>라이프스타일</h3><p>공간, 여행, 웰니스, 새로운 취향</p><span class="go">기사 보러 가기 →</span></button>
 <button class="story cat" onclick="goTopic('sports')"><div class="tag">03 / SPORTS</div><h3>스포츠</h3><p>경기, 선수, 리그 소식</p><span class="go">기사 보러 가기 →</span></button>
 <button class="story cat" onclick="goTopic('all')"><div class="tag">04 / ALL</div><h3>전체</h3><p>모든 분야의 최신 기사</p><span class="go">기사 보러 가기 →</span></button>
@@ -235,13 +235,13 @@ button.story.cat .go{margin-top:auto;font-size:12px;font-weight:800;letter-spaci
   <button id="authSubmit" onclick="submitAuth()">LOGIN</button><button class="close" onclick="closeAuth()">CLOSE</button>
   <div class="auth-note">Supabase Auth가 발급한 JWT로 로그인합니다. 로그인 정보는 이 브라우저에만 저장됩니다.</div>
 </div></div>
-<button class="admin devonly" onclick="openEdit()">+ EDIT NEWS</button><div class="modal" id="modal"><div class="panel"><h2>NEWSROOM EDITOR</h2><p style="color:#666;font-size:13px">현재는 브라우저 저장형 미리보기입니다. 실제 최신 뉴스 자동 수집은 API/DB 연결 단계에서 붙입니다.</p><label>TITLE</label><input id="title"><label>CATEGORY</label><select id="cat"><option>TREND</option><option>CULTURE</option><option>FASHION</option><option>LIFESTYLE</option><option>DESIGN</option><option>TECH</option></select><label>DESCRIPTION</label><textarea id="desc" rows="5"></textarea><button onclick="save()">SAVE</button><button class="close" onclick="closeEdit()">CLOSE</button></div></div>
+<button class="admin devonly" onclick="openEdit()">+ EDIT NEWS</button><div class="modal" id="modal"><div class="panel"><h2>NEWSROOM EDITOR</h2><p style="color:#666;font-size:13px">현재는 브라우저 저장형 미리보기입니다. 실제 최신 뉴스 자동 수집은 API/DB 연결 단계에서 붙입니다.</p><label>TITLE</label><input id="title"><label>CATEGORY</label><select id="cat"><option>TREND</option><option>CULTURE</option><option>BEAUTY</option><option>LIFESTYLE</option><option>DESIGN</option><option>TECH</option></select><label>DESCRIPTION</label><textarea id="desc" rows="5"></textarea><button onclick="save()">SAVE</button><button class="close" onclick="closeEdit()">CLOSE</button></div></div>
 <script>
 
 let news=[
 ["요즘 사람들은 왜 기록에 빠졌을까","TREND","라이브 뉴스 연결 전 기본 화면입니다.",""],
 ["카페는 이제 커피만 마시는 곳이 아니다","LIFESTYLE","라이브 뉴스 연결 전 기본 화면입니다.","v2"],
-["중고 패션이 새 옷처럼 보이기 시작했다","FASHION","라이브 뉴스 연결 전 기본 화면입니다.","v3"],
+["요즘 뷰티 트렌드는 어디로 향할까","BEAUTY","라이브 뉴스 연결 전 기본 화면입니다.","v3"],
 ["일하는 공간이 하나일 필요가 있을까","TECH","라이브 뉴스 연결 전 기본 화면입니다.","v4"],
 ["걷고 싶은 동네는 무엇이 다를까","DESIGN","라이브 뉴스 연결 전 기본 화면입니다.","v5"],
 ["빠르게 사는 시대, 느린 취향이 주목받는 이유","CULTURE","라이브 뉴스 연결 전 기본 화면입니다.","v6"]
@@ -257,8 +257,8 @@ document.addEventListener('DOMContentLoaded',markTopic);
 
 function queryFor(topic){
   const map={
-    all:'(패션산업 OR 패션쇼 OR 라이프스타일 OR 인테리어 OR 프로야구 OR 프로축구) sourcelang:korean',
-    fashion:'(패션산업 OR 패션쇼 OR 패션위크 OR 디자이너 OR 컬렉션) sourcelang:korean',
+    all:'(뷰티 OR 화장품 OR 라이프스타일 OR 인테리어 OR 프로야구 OR 프로축구) sourcelang:korean',
+    beauty:'(뷰티 OR 화장품 OR 스킨케어 OR 메이크업 OR 헤어) sourcelang:korean',
     lifestyle:'(라이프스타일 OR 인테리어 OR 레스토랑 OR 여행지 OR 웰니스) sourcelang:korean',
     sports:'(프로야구 OR 프로축구 OR 프로농구 OR 프로배구 OR 올림픽) sourcelang:korean'
   };
@@ -282,7 +282,7 @@ async function fetchGdelt(topic,retry=true){
 
 function classify(a){
   const t=(a.title||"").toLowerCase();
-  if(/패션|의류|브랜드|디자이너|컬렉션|쇼핑/.test(t)) return "FASHION";
+  if(/뷰티|화장품|스킨케어|메이크업|헤어|피부|미용/.test(t)) return "BEAUTY";
   if(/디자인|건축|도시|공간/.test(t)) return "DESIGN";
   if(/카페|여행|소비|라이프|맛집|주거/.test(t)) return "LIFESTYLE";
   if(/문화|영화|음악|전시|책|공연/.test(t)) return "CULTURE";
@@ -559,7 +559,7 @@ async function sbSave(list){
   await sbFetch("articles?on_conflict=source_url",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify(list)});
 }
 async function sbLoad(){
-  const f=activeTopic==="all"?"&category=in.(FASHION,LIFESTYLE,SPORTS)":"&category=eq."+activeTopic.toUpperCase();
+  const f=activeTopic==="all"?"&category=in.(BEAUTY,LIFESTYLE,SPORTS)":"&category=eq."+activeTopic.toUpperCase();
   return sbFetch("articles?select=*,card_news(status,cards)&order=published_at.desc.nullslast&limit=20"+f);
 }
 
